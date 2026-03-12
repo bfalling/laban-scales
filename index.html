@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<title>Moving Space for Web - Laban Movement Analysis</title>
+	<meta name="description" content="A web-based animation of Laban's movement scales, inspired by the iPhone app Moving Space, an interactive, 3D compendium of the Laban scales." />
+	<meta name="author" content="Sandra Hooghwinkel, Moving Technology - www.movingtechnology.net" />
+
+	<script src="processing.min.js"></script>
+
+	<link rel="stylesheet" href="style-min.css"/>
+	<style>
+		.color
+		{
+			color: #385C85;
+		}
+		.black
+		{
+			color: black;
+		}
+	</style> 
+</head>
+ 
+<body>
+
+	<h1>Moving Space for Web</h1>
+
+	<div style="width:100%">
+		<h4>
+			Welcome to the first web-based animation of Laban's movement scales! <br />
+			The scales are an integrated part of Laban Movement Analysis, a method that provides us with a language and practice to observe, analyze, describe and understand human movement.
+			<br /><br />
+			This web application was inspired by the iPhone app <a href="http://itunes.apple.com/us/app/moving-space-the-laban-scales/id396089751?mt=8" target="_blank">Moving Space</a>, an interactive, 3D compendium of the Laban scales.<br />
+		</h4>
+ 
+		<div id="border" style="float:left">
+			<h1 style="text-align:center; font-size:120%">Laban Scales</h1>
+			<p>Choose a shape: </p>
+			<button type="button" id="cube" onclick="changeShape(1)">Cube</button>
+			<button type="button" id="octahedron" onclick="changeShape(2)">Octahedron</button>
+			<button type="button" id= "icosahedron" onclick="changeShape(3)">Icosahedron</button>
+			<br />
+			<br />
+
+			<select id="combo"  class ="color" onchange="changeScale(value)">
+				<option value ="dummy">Choose a scale: </option>
+			</select>
+
+			<br /><br />
+			<div width="300px" height="300px" >
+				<canvas id="canvas1" width="300px" height="300px" ></canvas>
+			</div>
+
+			<p id="clickandrotate" style= "width:300px;">Click-and-drag to rotate </p>
+			<p/>
+			
+			<button type="button" id="stop" onclick="stop()">Pause</button>
+			<button type="button" id="outline" onclick="drawOutline()">Hide outline</button>
+			<button type="button" id= "restart" onclick="changeScale(scale)">Restart</button>
+			
+			<p/>
+			<div id="textWebGL" style= "width:300px;"></div> <!--NOTE: If you do not see a black square above, your graphics card may not support WebGL, or you need to enable WebGL in your browser.-->
+
+			<script src="Detector.js"></script>
+			<script src="LabanScales-min.js"></script>
+			
+			<script>
+				disableButtons();
+			</script>
+		</div>
+		
+		<div id = "border" >
+			<p>The Laban Scales are series of directions, creating pathways through space around the body, as if one were in the center of a crystalline solid. The center of the body always faces the Forward Middle direction while one moves the body along the subsequent directions of the selected Scale, generally led by one of the arms, thus connecting all directions of the Scale through movement. <br /><br />
+			Moving these Scales opens up the body in space, enlarges spatial awareness and at the same time balances the body spatially. This is why the space theory in Laban Movement Analysis is called <a href='https://en.wikipedia.org/wiki/Space_Harmony' target="_blank" >Space Harmony</a>. <br />
+			For further guidance in using the scales, seek out a certified LMA practitioner in your area, or contact one of the certification programs in <a href='https://en.wikipedia.org/wiki/Laban_Movement_Analysis'target="_blank" > Laban Movement Analysis</a>.
+			</p>
+			
+			<table border="0">
+				<tr>
+				  <td>
+					<p style="font-size:80%" >&copy; Photograph of Lisa Ullmann working in a life sized icosahedron at Ashridge, 1955. Photographer: June Petit. From Flickr, by Trinity Laban Conservatoire of Music and Dance.
+					</p>	
+				  </td>
+				  <td rowspan="3">
+					<img src="lisaullmanscale_sized.jpg" style="float:right;  " alt="Lisa Ullman">
+				  </td>
+				</tr>
+				<tr>
+				  <td>
+				    <br/>
+					<img src="LabanLines02-210x300.gif" style="width:180px;" alt="B Scale">
+				  </td>
+				</tr>
+				<tr>
+				  <td>
+					  <p style="font-size:80%; vertical-align:top; float:left" >&copy; Rudolf Laban, from <i>Sketches of the 'Scales',</i> <br/>Laban Centre Archives, no date <br/>(Laban in Louppe and others, 1994, p.80, Illus.).</p>
+				  </td>
+				</tr>
+			</table>
+		</div>
+	</div>
+
+	<br clear="all" />
+
+	<h1 style="font-size:100% ">	
+		By <a href='&#109;ai&#108;to&#58;s&#46;hooghwin&#37;6B&#101;%6C&#37;40%&#54;&#55;ma%6&#57;l&#46;&#99;%6F&#37;6D'>Sandra Hooghwinkel</a> <a href="http://nl.linkedin.com/in/sandrahooghwinkel"><img src="linkedin.png"  width="19px" height="19px" border="0"/></a> <br/>
+		software developer, dancer and CMA <br/>
+		<a href="http://www.movingtechnology.net">Moving Technology</a> &copy; 2012 - 
+			<script>var d=new Date();
+				document.write(d.getFullYear());
+			</script>
+	</h1>
+</body>
+</html>
